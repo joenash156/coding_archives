@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>New login page</title>
+
+    <link rel="stylesheet" href="Styles/login2.css" />
+    <script src="Scripts/login2.js"></script>
+  </head>
+  <body>
+    <div class="form-container">
+      <form method="">
+        <h1>Welcome!</h1>
+        <span class="please-login">Please login</span>
+        <br /><br /><br />
+        <label class="input-labels">Username *</label>
+        <br />
+        <input
+          type="text"
+          placeholder="Enter your Username"
+          class="input-bars"
+        />
+        <br /><br />
+        <label class="input-labels">Password *</label>
+        <br />
+        <input
+          type="password"
+          placeholder="Enter your Password"
+          class="input-bars js-password-bars"
+        />
+        <p id="toggler1">
+          <input type="checkbox" class="chbox" onclick="showPassword()" />Show
+          password
+        </p>
+        <p id="toggler2"><input type="checkbox" class="chbox" />Remember me</p>
+        <button type="submit" class="login-button">Login</button>
+        <br /><br />
+        <span><a href="#" class="login2-links">forgot password?</a></span>
+        <br /><br />
+        <p>
+          or don't have an account? <a href="#" class="login2-links">sign up</a>
+        </p>
+      </form>
+    </div>
+  </body>
+</html>

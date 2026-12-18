@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot</title>
+
+    <!-- Importing tailwind -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      .app-container {
+        max-width: 600px;
+      }
+
+      .chat-message-text {
+        max-width: 300px;
+      }
+
+      .chat-messages-container {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900">
+    <div class="js-container"></div>
+
+    <!-- Importing React -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      // function to create a chat input component
+      function ChatInput({ chatMessages, setChatMessages }) {
+        const [inputText, setInputText] = React.useState("");
+
+        function saveInputText(event) {
+          setInputText(event.target.value);
+        }
+
+        async function sendMessage() {
+          const newChatMessages = [
+            ...chatMessages,
+            {
+              message: inputText,
+              sender: "user",
+              id: crypto.randomUUID(),
+              time: dayjs().format("hh:mm A")
+            },
+          ];
+          setChatMessages(newChatMessages);
+
+          // Empty the input
+          setInputText("");
+
+          // Loading display of chatbot when waiting...
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: (
+                <img src="./images/loading-spinner.gif" className="h-8 w-8" />
+              ),
+              sender: "robot",
+              id: crypto.randomUUID(),
+              time: dayjs().format("hh:mm A")
+            },
+          ]);
+
+          // Get response from chatbot
+          const response = await Chatbot.getResponseAsync(inputText);
+          setChatMessages([
+            ...newChatMessages,
+            {
+              message: response,
+              sender: "robot",
+              id: crypto.randomUUID(),
+              time: dayjs().format("hh:mm A")
+            },
+          ]);
+        }
+
+        function controlInputWithKeys(event) {
+          event.key === "Enter"
+            ? sendMessage()
+            : event.key === "Escape"
+            ? setInputText("")
+            : undefined;
+        }
+
+        return (
+          <div className="flex items-center p-4 bg-white bg-gray-900">
+            <input
+              type="text"
+              placeholder="Type your message..."
+              className=" p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 flex-grow hover:border-blue-500 transition duration-200 bg-gray-700 focus:bg-gray-50"
+              onChange={saveInputText}
+              value={inputText}
+              onKeyDown={controlInputWithKeys}
+            />
+            <button
+              className="ml-2 bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition duration-200 flex items-center justify-center space-x-2"
+              onClick={sendMessage}
+            >
+              <i className="fas fa-paper-plane"></i>
+              <span>Send</span>
+            </button>
+          </div>
+        );
+      }
+
+      // function to create a chat message component
+      function ChatMessage({ message, sender, time }) {
+        // const { message, sender } = props;
+
+        /*
+        if(sender === "robot") {
+          return (
+
+            <div className="flex">
+              <img src="robot.png" width="50" />
+              {message}
+            </div>
+
+          );
+
+        }
+        */
+
+        return (
+          <div
+            className={`flex items-start my-4 ${
+              sender === "user"
+                ? "chat-message-user justify-end"
+                : "chat-message-robot"
+            }`}
+          >
+            {sender === "robot" && (
+              <img src="./images/robot.png" className="w-12" />
+            )}
+
+            <div
+              className={`chat-message-text ${
+                sender === "user" ? "bg-gray-200 mr-2" : "bg-green-200 ml-2"
+              } rounded-lg p-3`}
+            >
+              {message}
+              {time}
+            </div>
+
+            {sender === "user" && (
+              <img src="./images/user.png" className="w-12" />
+            )}
+          </div>
+        );
+      }
+
+      function ChatMessages({ chatMessages }) {
+        const chatMessagesRef = React.useRef(null);
+
+        React.useEffect(() => {
+          const containerElem = chatMessagesRef.current;
+
+          if (containerElem) {
+            containerElem.scrollTop = containerElem.scrollHeight;
+          }
+        }, [chatMessages]);
+
+        return (
+          <div
+            className="chat-messages-container flex-1 my-4 overflow-y-scroll"
+            ref={chatMessagesRef}
+          >
+            {chatMessages.map((chatMessage) => {
+              return (
+                <ChatMessage
+                  message={chatMessage.message}
+                  sender={chatMessage.sender}
+                  key={chatMessage.id}
+                  time={chatMessage.time}
+                />
+              );
+            })}
+          </div>
+        );
+      }
+
+      // The app component that renders all components
+      function App() {
+        const array = React.useState([
+          // {
+          //   message: "Hello, Chatbot",
+          //   sender: "user",
+          //   id: "id1",
+          // },
+          // {
+          //   message: "Hello, User",
+          //   sender: "robot",
+          //   id: "id2",
+          // },
+          // {
+          //   message: "How are you?",
+          //   sender: "user",
+          //   id: "id3",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "robot",
+          //   id: "id4",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "user",
+          //   id: "id5",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "robot",
+          //   id: "id6",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "user",
+          //   id: "id7",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "robot",
+          //   id: "id8",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "user",
+          //   id: "id9",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "robot",
+          //   id: "id10",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "user",
+          //   id: "id11",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "robot",
+          //   id: "id12",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "user",
+          //   id: "id13",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "robot",
+          //   id: "id14",
+          // },
+          // {
+          //   message: "I am good",
+          //   sender: "user",
+          //   id: "id15",
+          // },
+        ]);
+
+        const [chatMessages, setChatMessages] = array;
+        // const chatMessages = array[0];
+        // const setChatMessages = array[1];
+
+        React.useEffect(() => {
+          Chatbot.addResponses({
+            "what is a verb" : "A verb is a state of being. In other words, a verb is a doing word or action word",
+            "I am fine" : "We are thankful for that.",
+            "I want you to help me with something": "Go ahead and ask me what you need help of.",
+            "Good evening" : "Good evening, how may I help you?",
+            "Good afternoon" : "Good afternoon, how may I help you?",
+            "Good morning" : "Good morning, how may I help you?",
+            "Good night" : "Good night! See you another time."
+
+          });
+        }, []);
+
+        return (
+          <div className="app-container flex flex-col mx-auto h-screen">
+            <p className="mx-auto text-xl text-gray-50 rounded mt-1 py-1 px-6 bg-blue-500 bg-opacity-30 border-l-4 border-blue-500">
+              Talk to the chatbot
+            </p>
+            <ChatMessages chatMessages={chatMessages} />
+            <ChatInput
+              chatMessages={chatMessages}
+              setChatMessages={setChatMessages}
+            />
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+.side-bar {
+  background-image: linear-gradient(to right, rgba(9, 9, 60, 0.934), rgba(30, 30, 86, 0.964));
+  position: absolute;
+  left: -150px;
+  top: 60px;
+  bottom: 0;
+  width: 150px;
+  transition: all 0.5s ease-in-out;
+}
+
+.side-bar.open {
+  background-image: linear-gradient(to right, rgba(9, 9, 60, 0.934), rgba(30, 30, 86, 0.964));
+  position: absolute;
+  left: 0px;
+  top: 60px;
+  bottom: 0;
+  width: 150px;
+  transition: all 0.5s ease-in-out;
+}

@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap');
+
+body {
+  margin: 0 6rem;
+  padding-top: 6rem;
+  font-family: kumbh sans, arial;
+  overflow-x: hidden;
+}

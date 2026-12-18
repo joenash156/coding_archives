@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="Icons/products-icon.png" type="image/x-icon">
+
+  <link rel="stylesheet" href="Styles/general.css">
+  <link rel="stylesheet" href="Styles/products.css">
+  <link rel="stylesheet" href="Styles/all-header.css">
+  <link rel="stylesheet" href="Styles/sidebar.css">
+  <link rel="stylesheet" href="Styles/footer.css">
+
+  <script src="Script/in-all.js">
+  </script>
+
+</head>
+<body>
+  <header>
+
+    <div class="all-header">
+
+      <div class="left-section">
+        The Logo
+      </div>
+      <div class="middle-section">
+        <input type="text" class="search-bar" placeholder="Search">
+        <button class="search-button">
+          <img src="Icons/search.svg" class="search-icon" alt="">
+          <div class="tooltip">
+            Search
+          </div>
+        </button>
+        <button class="voice-search-button">
+          <img src="Icons/voice-search-icon.svg" class="voice-search-icon" alt="">
+          <div class="tooltip">
+            Search with your voice
+          </div>
+        </button>
+      </div>
+      <div class="right-section">
+        <a href="login.html">
+          <button class="login-button">
+            Log in
+          </button>
+        </a>
+        <a href="#">
+          <button class="signup-button">
+            Sign up
+          </button>
+        </a>
+        <div class="shopping-cart-container">
+          <a href="">
+            <img src="Icons/shopping-cart-icon.png" class="shopping-cart-icon" alt="Shopping Cart">
+          </a>
+          <div class="tooltip">
+            Check cart
+          </div>
+          <div class="shopping-cart-count     js-shoppingCartCount">
+            0
+          </div>
+        </div>
+      </div>
+  
+    </div>
+
+  </header>
+
+  <hr>
+
+  <nav>
+
+    <div class="sidebar">
+      <div class="sidebar-links">
+        <a href="index.html">
+          <img src="Icons/home-icon.png" alt="">
+          <p>Home</p>
+        </a>
+      </div>
+      <div class="sidebar-links">
+        <a href="#">
+          <img src="Icons/products-icon.png" alt="">
+          <p>Products</p>
+        </a>
+      </div>
+      <div class="sidebar-links">
+        <a href="#">
+          <img src="Icons/about-us-icon.png" alt="">
+          <p>About Us</p>
+        </a>
+      </div>
+      <div class="sidebar-links">
+        <a href="#">
+          <img src="Icons/contact-us-icon.png" alt="">
+          <p>Contact Us</p>
+        </a>
+      </div>
+      <div class="sidebar-links">
+        <a href="#">
+          <img src="Icons/FAQs-icon.png" alt="">
+          <p>FAQs</p>
+        </a>
+      </div>
+    </div>
+
+  </nav>
+
+  <main>
+
+    <section class="all-products-container">
+
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/aa.jpg" class="product-photo" alt="Adidas Soccer Ball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Adidas Fifa Soccer Ball
+          </p>
+          <p class="product-price">
+            $40.00
+          </p>
+          <button class="add-to-cart-button"
+            onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/ab.jpg" class="product-photo" alt="Spalding NBA Basketball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Spalding NBA Basketball
+          </p>
+          <p class="product-price">
+            $55.00
+          </p>
+          <button class="add-to-cart-button"
+            onclick="cartQuant()";">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/ab.jpg" class="product-photo" alt="Nike Soccer Ball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Nike Soccer Ball
+          </p>
+          <p class="product-price">
+            $38.00
+          </p>
+          <button class="add-to-cart-button"
+           onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/aa.jpg" class="product-photo" alt="Wilson NBA Basketball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Wilson NBA Basketball
+          </p>
+          <p class="product-price">
+            $52.00
+          </p>
+          <button class="add-to-cart-button"
+            onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/thunder-black-football-boot.png" class="product-photo" alt="Thunder Black Football Boot">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Thunder Black Football Boot
+          </p>
+          <p class="product-price">
+            $28.00
+          </p>
+          <button class="add-to-cart-button"
+            onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/chandelier.webp" class="product-photo" alt="Wilson NBA Basketball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Wilson NBA Basketball
+          </p>
+          <p class="product-price">
+            $52.00
+          </p>
+          <button class="add-to-cart-button" 
+            onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/wilson-NBA-basketball.jpeg" class="product-photo" alt="Wilson NBA Basketball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Wilson NBA Basketball
+          </p>
+          <p class="product-price">
+            $52.00
+          </p>
+          <button class="add-to-cart-button" 
+           onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/wilson-NBA-basketball.jpeg" class="product-photo" alt="Wilson NBA Basketball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Wilson NBA Basketball
+          </p>
+          <p class="product-price">
+            $52.00
+          </p>
+          <button class="add-to-cart-button"
+            onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/wilson-NBA-basketball.jpeg"    class="product-photo" alt="Wilson NBA Basketball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Wilson NBA Basketball
+          </p>
+          <p class="product-price">
+            $52.00
+          </p>
+          <button class="add-to-cart-button"
+            onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+      <div class="product-container">
+        <div class="product-photo-container">
+          <img src="Product-Photos/wilson-NBA-basketball.jpeg" class="product-photo" alt="Wilson NBA Basketball">
+        </div>
+        <div class="product-label-container">
+          <p class="product-name">
+            Wilson NBA Basketball
+          </p>
+          <p class="product-price">
+            $52.00
+          </p>
+          <button class="add-to-cart-button"
+            onclick="cartQuant()";>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+  
+    </section>
+
+  </main>
+
+  <hr>
+
+  <footer>
+    <div class="footer-container">
+      <ul>
+        <li><a href="#" class="">About Us</a></li>
+        <li><a href="#" class="">Terms & Conditions</a></li>
+        <li><a href="#" class="">Privacy</a></li>
+        <li><a href="#" class="">FAQs</a></li>
+      </ul>
+      
+    <div class="copyright">
+      &copy;2024
+    </div>
+    </div>
+
+    </footer>
+
+</body>
+</html>

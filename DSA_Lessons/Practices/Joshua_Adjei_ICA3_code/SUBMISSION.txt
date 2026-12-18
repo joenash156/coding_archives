@@ -1,0 +1,5 @@
+Student: Joshua Adjei <joshua.adjei@ashesi.edu.gh>
+Language: Java
+Submitted: 2026-07-24T15:24:02.362Z
+Active file at submission: Main.java
+Files: Main.java, MyStack.java, MyQueue.java, InfixToPostfix.java

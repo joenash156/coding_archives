@@ -1,0 +1,12 @@
+.app-container {
+  max-width: 600px;
+}
+
+.chat-message-text {
+  max-width: 300px;
+}
+
+.chat-messages-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}

@@ -1,0 +1,114 @@
+[{
+  "_id": {
+    "$oid": "6909d5c84281daebb3e2baf3"
+  },
+  "title": "The Way of Kings",
+  "author": "Brandon Sanderson",
+  "rating": 7,
+  "pages": 400,
+  "genres": [
+    "fantasy"
+  ],
+  "reviews": [
+    {
+      "name": "Yoshi",
+      "body": "Great book!!"
+    },
+    {
+      "name": "Mario",
+      "body": "so so"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6909d7d54281daebb3e2baf4"
+  },
+  "title": "Mistborn: The Final Empire",
+  "author": "Brandon Sanderson",
+  "rating": 10,
+  "pages": 541,
+  "genres": [
+    "fantasy",
+    "adventure"
+  ],
+  "reviews": [
+    {
+      "name": "Luigi",
+      "body": "Absolutely loved the magic system!"
+    },
+    {
+      "name": "Bowser",
+      "body": "A bit long but worth every page."
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6909d7d54281daebb3e2baf5"
+  },
+  "title": "The Light Fantastic",
+  "author": "Terry Pratchett",
+  "rating": 9,
+  "pages": 328,
+  "genres": [
+    "fantasy",
+    "magical"
+  ],
+  "reviews": [
+    {
+      "name": "Anna",
+      "body": "Chilling and thought-provoking."
+    },
+    {
+      "name": "Tom",
+      "body": "Still relevant today!"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6909d7d54281daebb3e2baf6"
+  },
+  "title": "The Color of Magic",
+  "author": "Terry Pratchett",
+  "rating": 8,
+  "pages": 320,
+  "genres": [
+    "fantasy",
+    "sci-fi"
+  ],
+  "reviews": [
+    {
+      "name": "Clara",
+      "body": "Simple ideas that really work."
+    },
+    {
+      "name": "John",
+      "body": "Helped me build better routines."
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "6909d7d54281daebb3e2baf7"
+  },
+  "title": "1984",
+  "author": "George Orwell",
+  "rating": 9,
+  "pages": 328,
+  "genres": [
+    "dystopian",
+    "political"
+  ],
+  "reviews": [
+    {
+      "name": "Anna",
+      "body": "Chilling and thought-provoking."
+    },
+    {
+      "name": "Tom",
+      "body": "Still relevant today!"
+    }
+  ]
+}]

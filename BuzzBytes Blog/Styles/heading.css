@@ -1,0 +1,120 @@
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0 1.3rem 0;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0 2rem;
+  background-color: rgb(255, 255, 255);
+}
+
+.main-header .first-header-section .logo {
+  width: 3rem;
+  border-radius: 50%;
+}
+
+.main-header .first-header-section .site-name1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgb(238, 154, 0);
+} 
+
+.main-header .first-header-section .site-name2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgb(95, 18, 112);
+} 
+
+.main-header .first-header-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-header .first-header-section ul {
+  display: flex;
+  margin-left: -2rem;
+  list-style: none;
+  color: rgb(149, 149, 149);
+}
+
+.main-header .first-header-section ul a {
+  text-decoration: none;
+  margin-left: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.last-header-section {
+  display: flex;
+  align-items: center;
+}
+
+.last-header-section .hamburger {
+  display: none;
+}
+
+.last-header-section .hamburger .icon-close {
+  display: none;
+}
+
+.cart-image-link {
+  margin-right: 40px;
+  position: relative;
+}
+
+.cart-count-container {
+  background-color: rgb(25, 25, 25);
+  color: rgb(249, 249, 249);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 1px 6px;
+  border-radius: 50%;
+  position: absolute;
+  top: -10px;
+  right: -13px;
+}
+
+/* .cart-count-container a {
+  text-decoration: none;
+} */
+
+.account-image {
+  width: 45px;
+}
+
+@media screen and (max-width: 749px) {
+  .main-header .first-header-section ul {
+    display: none;
+  }
+
+  .last-header-section .hamburger {
+    display: block;
+    background-color: inherit;
+    cursor: pointer;
+    margin-right: 20px;
+    border: none;
+    outline: none;
+    transition: all 0.07 ease-in-out;
+  }
+  
+  .last-header-section .hamburger:hover {
+    background-color: rgba(160, 160, 160, 0.556);
+    border-radius: 20%;
+  }
+  
+  .last-header-section .hamburger svg {
+    stroke: rgba(110, 110, 110, 0.932);
+    width: 35px;
+    transition: all 0.07 ease-in-out;
+  }
+  
+  .last-header-section .hamburger svg:hover {
+    stroke: white;
+  }
+}

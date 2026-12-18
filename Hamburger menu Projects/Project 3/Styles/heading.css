@@ -1,0 +1,78 @@
+.main-header {
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  position: relative;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3.1rem;
+}
+
+.main-header .second-section {
+  margin-left: 4rem;
+  position: absolute;
+}
+
+@media screen and (max-width: 690px) {
+  .main-header .second-section {
+    background-color: rgb(255, 255, 255);
+    display: none;
+    padding: unset;
+  }
+}
+
+.main-header .hamburger {
+  cursor: pointer;
+  border: unset;
+  margin-right: 0.3rem;
+  background-color: unset;
+  transition: all 0.1s ease-in-out;
+  position: absolute;
+}
+
+.main-header .hamburger:hover {
+  background-color: rgb(200, 46, 46);
+  stroke: rgb(255, 255, 255);
+}
+
+.main-header .hamburger svg:hover {
+  stroke: rgb(255, 255, 255);
+}
+
+.main-header .hamburger svg {
+  stroke: rgb(200, 46, 46);
+  transition: all 0.1s ease-in-out;
+}
+
+.main-header .hamburger .icon-close {
+  display: none;
+}
+
+.main-header.open-mh .hamburger .icon-close {
+  display: block;
+}
+
+.main-header.open-mh .hamburger .icon-open {
+  display: none;
+}
+
+.main-header ul {
+  list-style: none;
+  color: rgb(0, 0, 0);
+  display: flex;
+  padding: unset;
+}
+
+.main-header ul a {
+  text-decoration: none;
+  padding: 1rem;
+  color: inherit;
+  font-weight: bold;
+  transition: all 0.1s ease-in-out;
+}
+
+.main-header ul a:hover {
+  background-color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+}
